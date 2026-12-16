@@ -6,11 +6,15 @@ name: Sync with G-Node, update Superdataset and export to S3
 on:
   push:
     branches: [ master, main ]
+    # A change to the workflows alone has nothing to sync
+    paths-ignore: [ '.github/**' ]
   workflow_dispatch:
 
 jobs:
   update_superdataset:
-    runs-on: ubuntu-latest
+    # Only the templateflow organization has the secrets (not forks or copies elsewhere)
+    if: github.repository_owner == 'templateflow'
+    runs-on: ubuntu-26.04
     steps:
       - name: "Sync with GIN, update TemplateFlow's superdataset and export to S3"
         uses: templateflow/actions-template@main
